@@ -2,13 +2,15 @@
  * meapp Pocket Companion - Offline Service Worker
  * Network-first for dynamic sync, Cache-first for static assets
  */
-const CACHE_NAME = "pocket-v1";
+const CACHE_NAME = "meapp-pocket-v8";
 const ASSETS = [
   "./",
   "index.html",
   "style.css",
   "app.js",
-  "manifest.json"
+  "manifest.json",
+  "icon-192.png",
+  "icon.png"
 ];
 
 self.addEventListener("install", (e) => {

@@ -9,6 +9,8 @@
   <title>Time & Space</title>
 
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +43,17 @@
     </div>
 
     <div id="app-shell" class="app-shell locked">
-      <header class="app-header app-header-centered">
+      <header class="app-header">
+        <div class="header-left">
+          <button type="button" class="menu-btn" id="btn-menu-drawer" onclick="openMenuDrawer()" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="20" height="20">
+              <line x1="4" y1="6" x2="20" y2="6"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="18" x2="20" y2="18"/>
+            </svg>
+          </button>
+          <span class="header-menu-title" id="dyn-header-title"></span>
+        </div>
         <div class="last-sync-badge-centered" onclick="handleHeaderSyncTap()">
           <span class="sync-dot" id="sync-dot"></span>
           <span id="dyn-last-sync">--</span>
@@ -59,8 +71,21 @@
       </div>
 
       <main class="content-area" id="dyn-content-area"></main>
+    </div>
 
-      <nav class="bottom-nav" id="dyn-bottom-nav"></nav>
+    <div class="drawer-overlay" id="menu-drawer-overlay" onclick="handleDrawerOverlayClick(event)">
+      <aside class="drawer-panel" id="menu-drawer" aria-label="Navigation">
+        <div class="drawer-header">
+          <span class="drawer-brand" id="dyn-drawer-brand"></span>
+          <button type="button" class="drawer-close-btn" onclick="closeMenuDrawer()" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <nav class="drawer-nav" id="dyn-drawer-nav"></nav>
+      </aside>
     </div>
 
     <div class="modal-overlay" id="price-modal">
@@ -161,25 +186,35 @@
       </div>
     </div>
 
-    <div class="modal-overlay" id="add-task-modal">
+    <div class="modal-overlay" id="add-reminder-modal">
       <div class="modal-sheet">
         <div class="sheet-handle"></div>
-        <div class="sheet-title" id="dyn-add-task-title"></div>
-        <div class="sheet-desc" id="dyn-add-task-desc"></div>
+        <div class="sheet-title" id="dyn-add-rem-title"></div>
 
         <div class="form-group-compact">
-          <label class="form-label-compact" id="dyn-add-task-name-label"></label>
-          <input type="text" id="new-task-title" class="form-input-compact">
+          <label class="form-label-compact" id="dyn-add-rem-name-label"></label>
+          <input type="text" id="new-rem-title" class="form-input-compact">
+        </div>
+
+        <div class="ast-grid-2">
+          <div class="form-group-compact">
+            <label class="form-label-compact" id="dyn-add-rem-date-label"></label>
+            <input type="date" id="new-rem-date" class="form-input-compact font-mono">
+          </div>
+          <div class="form-group-compact">
+            <label class="form-label-compact" id="dyn-add-rem-time-label"></label>
+            <input type="time" id="new-rem-time" class="form-input-compact font-mono">
+          </div>
         </div>
 
         <div class="form-group-compact">
-          <label class="form-label-compact" id="dyn-add-task-date-label"></label>
-          <input type="date" id="new-task-date" class="form-input-compact">
+          <label class="form-label-compact" id="dyn-add-rem-note-label"></label>
+          <input type="text" id="new-rem-note" class="form-input-compact">
         </div>
 
         <div class="modal-btn-row">
-          <button class="btn-modal-cancel" onclick="closeAddTaskModal()" id="btn-cancel-add-task"></button>
-          <button class="btn-modal-submit" onclick="submitNewTaskItem()" id="btn-submit-add-task"></button>
+          <button class="btn-modal-cancel" onclick="closeAddReminderModal()" id="btn-cancel-add-rem">Cancel</button>
+          <button class="btn-modal-submit" onclick="submitNewReminder()" id="btn-submit-add-rem">Save</button>
         </div>
       </div>
     </div>
@@ -231,6 +266,13 @@
           <button class="btn-modal-cancel" onclick="closeAddEntryModal()" id="btn-cancel-add-entry">Cancel</button>
           <button class="btn-modal-submit" onclick="submitNewEntryItem()" id="btn-submit-add-entry">Save</button>
         </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="add-asset-modal">
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div id="add-asset-sheet-body"></div>
       </div>
     </div>
 
